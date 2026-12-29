@@ -110,5 +110,96 @@ window.addEventListener("hashchange", () => {
   highlightSection(window.location.hash);
 });
 
+function setupResearchCarousel(root) {
+  const track = root.querySelector(".research-carousel__slides");
+  const slides = Array.from(root.querySelectorAll(".research-carousel__slide"));
+  const dots = Array.from(root.querySelectorAll(".research-carousel__dot"));
+  const controls = root.querySelector(".research-carousel__controls");
+  const playButton = root.querySelector('[data-carousel="toggle"]');
+  if (!track || !controls || slides.length < 2) return;
+
+  const intervalMs = 10000;
+  let index = 0;
+  let timer = null;
+  // Narrow screens fit each paper's height, so rotating there would shift the page.
+  let playing = !window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 900px)").matches;
+  let hovered = false;
+  let focused = false;
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+  }
+
+  function schedule() {
+    window.clearInterval(timer);
+    timer = null;
+    if (playing && !hovered && !focused) {
+      timer = window.setInterval(() => show(index + 1), intervalMs);
+    }
+    track.setAttribute("aria-live", playing ? "off" : "polite");
+    playButton.classList.toggle("is-paused", !playing);
+    playButton.setAttribute("aria-label", playing ? "Pause rotation" : "Start rotation");
+  }
+
+  // Once the reader picks a paper, stop rotating so it stays put.
+  function choose(next) {
+    playing = false;
+    schedule();
+    show(next);
+  }
+
+  root.querySelector('[data-carousel="prev"]').addEventListener("click", () => choose(index - 1));
+  root.querySelector('[data-carousel="next"]').addEventListener("click", () => choose(index + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => choose(i)));
+  playButton.addEventListener("click", () => {
+    playing = !playing;
+    schedule();
+  });
+
+  root.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    schedule();
+  });
+  root.addEventListener("pointerleave", () => {
+    hovered = false;
+    schedule();
+  });
+  track.addEventListener("focusin", () => {
+    focused = true;
+    schedule();
+  });
+  track.addEventListener("focusout", () => {
+    focused = false;
+    schedule();
+  });
+
+  let touchX = 0;
+  let touchY = 0;
+  track.addEventListener("touchstart", (event) => {
+    touchX = event.changedTouches[0].clientX;
+    touchY = event.changedTouches[0].clientY;
+  }, { passive: true });
+  track.addEventListener("touchend", (event) => {
+    const dx = event.changedTouches[0].clientX - touchX;
+    const dy = event.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 2 * Math.abs(dy)) {
+      choose(index + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  track.classList.add("is-ready");
+  controls.hidden = false;
+  show(0);
+  schedule();
+}
+
+const researchCarousel = document.getElementById("rsi-research");
+if (researchCarousel) {
+  setupResearchCarousel(researchCarousel);
+}
+
 applyLanguage("en");
 setPublicationFilter("all");

@@ -380,6 +380,129 @@ html {
   text-decoration: underline;
 }
 
+/* Slides share one grid cell, so the card keeps the height of the tallest one. */
+.research-carousel__slides.is-ready {
+  display: grid;
+}
+
+.research-carousel__slide + .research-carousel__slide {
+  margin-top: 28px;
+}
+
+.is-ready > .research-carousel__slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.is-ready > .research-carousel__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.is-ready .research-highlight__metrics {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.research-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.research-carousel__controls[hidden] {
+  display: none;
+}
+
+.research-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(198, 90, 31, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.research-carousel__btn:hover {
+  background: #fff;
+}
+
+.research-carousel__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.research-carousel__btn .icon-play,
+.research-carousel__btn.is-paused .icon-pause {
+  display: none;
+}
+
+.research-carousel__btn.is-paused .icon-play {
+  display: block;
+}
+
+.research-carousel__dots {
+  display: flex;
+}
+
+.research-carousel__dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.research-carousel__dot::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(198, 90, 31, 0.28);
+}
+
+.research-carousel__dot[aria-current="true"]::before {
+  background: var(--accent);
+}
+
+.research-carousel__btn:focus-visible,
+.research-carousel__dot:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 1px;
+}
+
+/* On narrow screens a shared height leaves large gaps, so fit each paper. */
+@media (max-width: 900px) {
+  .is-ready > .research-carousel__slide:not(.is-active) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-ready > .research-carousel__slide {
+    transition: none;
+  }
+}
+
 .blog-list {
   margin-top: 12px;
   display: grid;

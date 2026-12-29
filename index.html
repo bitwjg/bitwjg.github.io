@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20260817" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261229" />
 </head>
 <body>
   <nav class="masthead">
@@ -75,22 +75,110 @@
           </p>
         </section>
 
-        <section class="section research-highlight" id="rsi-research">
-          <div class="research-highlight__kicker" data-en="RSI Research · First Work" data-zh="RSI 研究 · 首个工作">RSI Research · First Work</div>
-          <h2 class="research-highlight__title">Beyond Final Scores</h2>
-          <p class="research-highlight__lead"
-             data-en="Our first step toward Recursive Self-Improvement: evaluating not only whether AI agents improve results, but whether they learn how to conduct better research. Across seven frontier models and 36 long-horizon AutoResearch tasks, we find that current agents are already capable engineering optimizers, while reliability and methodological novelty remain key bottlenecks. Their observed capability emerges from the interaction among the model, accumulated experience, and the surrounding harness."
-             data-zh="这是我们迈向 Recursive Self-Improvement 的第一步：不仅评估 AI Agent 能否提升结果，也考察它们能否学会开展更好的研究。通过评测 7 个前沿模型在 36 个长程 AutoResearch 任务上的表现，我们发现当前 Agent 已具备较强的工程优化能力，但稳定性与方法创新仍是关键瓶颈；其实际能力来自模型、累积经验与外围 harness 的共同作用。">
-            Our first step toward Recursive Self-Improvement: evaluating not only whether AI agents improve results, but whether they learn how to conduct better research. Across seven frontier models and 36 long-horizon AutoResearch tasks, we find that current agents are already capable engineering optimizers, while reliability and methodological novelty remain key bottlenecks. Their observed capability emerges from the interaction among the model, accumulated experience, and the surrounding harness.
-          </p>
-          <div class="research-highlight__metrics" aria-label="Research highlights">
-            <div><strong>7</strong><span data-en="frontier models" data-zh="个前沿模型">frontier models</span></div>
-            <div><strong>36</strong><span data-en="long-horizon tasks" data-zh="个长程任务">long-horizon tasks</span></div>
-            <div><strong>3 / 252</strong><span data-en="methodologically novel" data-zh="项方法创新">methodologically novel</span></div>
+        <section class="section research-highlight" id="rsi-research" aria-roledescription="carousel" aria-label="RSI research highlights">
+          <div class="research-carousel__slides" id="rsi-slides">
+            <article class="research-carousel__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5: Beyond Final Scores">
+              <div class="research-highlight__kicker" data-en="RSI Research · First Work" data-zh="RSI 研究 · 首个工作">RSI Research · First Work</div>
+              <h2 class="research-highlight__title">Beyond Final Scores</h2>
+              <p class="research-highlight__lead"
+                 data-en="Our first step toward Recursive Self-Improvement: evaluating not only whether AI agents improve results, but whether they learn how to conduct better research. Across seven frontier models and 36 long-horizon AutoResearch tasks, we find that current agents are already capable engineering optimizers, while reliability and methodological novelty remain key bottlenecks. Their observed capability emerges from the interaction among the model, accumulated experience, and the surrounding harness."
+                 data-zh="这是我们迈向 Recursive Self-Improvement 的第一步：不仅评估 AI Agent 能否提升结果，也考察它们能否学会开展更好的研究。通过评测 7 个前沿模型在 36 个长程 AutoResearch 任务上的表现，我们发现当前 Agent 已具备较强的工程优化能力，但稳定性与方法创新仍是关键瓶颈；其实际能力来自模型、累积经验与外围 harness 的共同作用。">
+                Our first step toward Recursive Self-Improvement: evaluating not only whether AI agents improve results, but whether they learn how to conduct better research. Across seven frontier models and 36 long-horizon AutoResearch tasks, we find that current agents are already capable engineering optimizers, while reliability and methodological novelty remain key bottlenecks. Their observed capability emerges from the interaction among the model, accumulated experience, and the surrounding harness.
+              </p>
+              <div class="research-highlight__metrics">
+                <div><strong>7</strong><span data-en="frontier models" data-zh="个前沿模型">frontier models</span></div>
+                <div><strong>36</strong><span data-en="long-horizon tasks" data-zh="个长程任务">long-horizon tasks</span></div>
+                <div><strong>3 / 252</strong><span data-en="methodologically novel" data-zh="项方法创新">methodologically novel</span></div>
+              </div>
+              <div class="research-highlight__footer">
+                <span class="research-highlight__formula">Model × Experience × Harness</span>
+                <a class="research-highlight__link" href="https://arxiv.org/abs/2608.13417" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+              </div>
+            </article>
+            <article class="research-carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 5: EvalBuilder">
+              <div class="research-highlight__kicker" data-en="RSI Research · Automated Evaluation" data-zh="RSI 研究 · 自动化评测">RSI Research · Automated Evaluation</div>
+              <h2 class="research-highlight__title">EvalBuilder</h2>
+              <p class="research-highlight__lead"
+                 data-en="Can LLMs build efficient benchmarks? Evaluating long-horizon research agents is expensive and depends heavily on human experts. EvalBuilder gives an agent a task and a costly reference benchmark, asks it to construct a cheaper proxy, and tests whether that proxy still reaches the same conclusions about models and solutions."
+                 data-zh="LLM 能否自己构建高效的评测基准？长程研究型 Agent 的评测成本高，且高度依赖人类专家。EvalBuilder 给 Agent 一个任务和一套昂贵的参考基准，让它构建成本更低的替代基准，并检验替代基准能否对模型与方案得出一致的结论。">
+                Can LLMs build efficient benchmarks? Evaluating long-horizon research agents is expensive and depends heavily on human experts. EvalBuilder gives an agent a task and a costly reference benchmark, asks it to construct a cheaper proxy, and tests whether that proxy still reaches the same conclusions about models and solutions.
+              </p>
+              <div class="research-highlight__metrics">
+                <div><strong>Fidelity</strong><span data-en="preserves model rankings" data-zh="保持模型排序一致">preserves model rankings</span></div>
+                <div><strong>Efficiency</strong><span data-en="cuts evaluation cost" data-zh="降低评测成本">cuts evaluation cost</span></div>
+                <div><strong>Robustness</strong><span data-en="generalizes to held-out models" data-zh="可泛化到未见过的模型">generalizes to held-out models</span></div>
+              </div>
+              <div class="research-highlight__footer">
+                <span class="research-highlight__formula">Fidelity × Efficiency × Robustness</span>
+                <a class="research-highlight__link" href="https://arxiv.org/abs/2610.20099" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+              </div>
+            </article>
+            <article class="research-carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 5: AutoRL">
+              <div class="research-highlight__kicker" data-en="RSI Research · Autonomous Training" data-zh="RSI 研究 · 自主训练">RSI Research · Autonomous Training</div>
+              <h2 class="research-highlight__title">AutoRL</h2>
+              <p class="research-highlight__lead"
+                 data-en="A multi-agent system for autonomous reinforcement learning. Instead of launching complete experiments end to end, AutoRL supervises a live RL run the way a researcher would: it watches the training state, diagnoses problems, and applies approved changes through hot updates or checkpoint resumption. On Qwen3 and LongCat-Flash-Lite, it outperforms static RL recipes and a general agent."
+                 data-zh="面向自主强化学习的多智能体系统。AutoRL 不是端到端地反复跑完整实验，而是像 RL 研究员一样看护正在进行的训练：监控训练状态、诊断问题，并通过热更新或从 checkpoint 恢复来应用经过审核的改动。在 Qwen3 和 LongCat-Flash-Lite 上，它优于静态 RL 配方和通用 Agent。">
+                A multi-agent system for autonomous reinforcement learning. Instead of launching complete experiments end to end, AutoRL supervises a live RL run the way a researcher would: it watches the training state, diagnoses problems, and applies approved changes through hot updates or checkpoint resumption. On Qwen3 and LongCat-Flash-Lite, it outperforms static RL recipes and a general agent.
+              </p>
+              <div class="research-highlight__metrics">
+                <div><strong>Perceptors</strong><span data-en="track training dynamics" data-zh="监控训练动态">track training dynamics</span></div>
+                <div><strong>Proposers</strong><span data-en="diagnose and refine changes" data-zh="诊断问题并改进方案">diagnose and refine changes</span></div>
+                <div><strong>Orchestrator</strong><span data-en="reviews and applies" data-zh="审核并执行改动">reviews and applies</span></div>
+              </div>
+              <div class="research-highlight__footer">
+                <span class="research-highlight__formula">Perceive → Propose → Orchestrate</span>
+                <a class="research-highlight__link" href="https://arxiv.org/abs/2611.17790" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+              </div>
+            </article>
+            <article class="research-carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 5: StackEvolve">
+              <div class="research-highlight__kicker" data-en="RSI Research · Self-Evolving Systems" data-zh="RSI 研究 · 系统自进化">RSI Research · Self-Evolving Systems</div>
+              <h2 class="research-highlight__title">StackEvolve</h2>
+              <p class="research-highlight__lead"
+                 data-en="How much faster can AI make state-of-the-art LLM systems? In StackEvolve, concurrent coding agents continuously improve full training and serving stacks, building on prior systems techniques, targeted profiling, and a verified record of earlier experiments that keeps failures as well as wins."
+                 data-zh="AI 能让最先进的大模型系统再快多少？在 StackEvolve 中，多个 coding agent 并行地持续改进完整的训练与推理系统，依据是已有的系统技术、针对性的性能剖析，以及一份经过验证、同时保留成功与失败的实验记录。">
+                How much faster can AI make state-of-the-art LLM systems? In StackEvolve, concurrent coding agents continuously improve full training and serving stacks, building on prior systems techniques, targeted profiling, and a verified record of earlier experiments that keeps failures as well as wins.
+              </p>
+              <div class="research-highlight__metrics">
+                <div><strong>2.32×</strong><span data-en="faster live 262k coding-agent RL" data-zh="262k coding agent 在线 RL 加速">faster live 262k coding-agent RL</span></div>
+                <div><strong>1.64×</strong><span data-en="peak speedup over default verl, fixed-replay RL" data-zh="固定回放 RL 相对默认 verl 的最高加速">peak speedup over default verl, fixed-replay RL</span></div>
+                <div><strong>+15.6%</strong><span data-en="multi-turn serving throughput on SGLang" data-zh="SGLang 多轮推理吞吐提升">multi-turn serving throughput on SGLang</span></div>
+              </div>
+              <div class="research-highlight__footer">
+                <span class="research-highlight__formula">Grounded Compounding</span>
+                <a class="research-highlight__link" href="https://arxiv.org/abs/2612.16914" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+              </div>
+            </article>
+            <article class="research-carousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 5: From Failures to Evolution">
+              <div class="research-highlight__kicker" data-en="RSI Research · Self-Evolving Harnesses" data-zh="RSI 研究 · Harness 自进化">RSI Research · Self-Evolving Harnesses</div>
+              <h2 class="research-highlight__title">From Failures to Evolution</h2>
+              <p class="research-highlight__lead"
+                 data-en="Agents can improve without touching model weights, by evolving the harness around them. We introduce behavioral rubrics as an interface between execution evidence and harness changes: they specify what the agent should do, independently of how prompts, memory, tools, or middleware realize it. The resulting method outperforms existing harness-evolution and experience-based approaches."
+                 data-zh="不改动模型权重，仅靠演化外围 harness，Agent 也能持续变强。我们提出 behavioral rubrics，作为执行证据与 harness 修改之间的接口：它只规定 Agent 应该做什么，而不限定由 prompt、记忆、工具还是中间件来实现。由此得到的方法优于现有的 harness 演化方法和基于经验的自我改进方法。">
+                Agents can improve without touching model weights, by evolving the harness around them. We introduce behavioral rubrics as an interface between execution evidence and harness changes: they specify what the agent should do, independently of how prompts, memory, tools, or middleware realize it. The resulting method outperforms existing harness-evolution and experience-based approaches.
+              </p>
+              <div class="research-highlight__metrics">
+                <div><strong>3</strong><span data-en="backbone models" data-zh="个基座模型">backbone models</span></div>
+                <div><strong>2</strong><span data-en="benchmarks: SWE-bench Verified, AppWorld" data-zh="个基准：SWE-bench Verified、AppWorld">benchmarks: SWE-bench Verified, AppWorld</span></div>
+                <div><strong>Transfer</strong><span data-en="rubrics carry over across environments" data-zh="rubric 可跨环境迁移">rubrics carry over across environments</span></div>
+              </div>
+              <div class="research-highlight__footer">
+                <span class="research-highlight__formula">Evidence → Rubric → Harness</span>
+                <a class="research-highlight__link" href="https://arxiv.org/abs/2612.33053" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+              </div>
+            </article>
           </div>
-          <div class="research-highlight__footer">
-            <span class="research-highlight__formula">Model × Experience × Harness</span>
-            <a class="research-highlight__link" href="https://arxiv.org/abs/2608.13417" target="_blank" rel="noreferrer" data-en="Read the paper ↗" data-zh="阅读论文 ↗">Read the paper ↗</a>
+          <div class="research-carousel__controls" hidden>
+            <button class="research-carousel__btn" type="button" data-carousel="prev" aria-label="Previous paper" aria-controls="rsi-slides"><svg class="" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <div class="research-carousel__dots">
+              <button class="research-carousel__dot" type="button" aria-label="Show paper 1: Beyond Final Scores"></button>
+              <button class="research-carousel__dot" type="button" aria-label="Show paper 2: EvalBuilder"></button>
+              <button class="research-carousel__dot" type="button" aria-label="Show paper 3: AutoRL"></button>
+              <button class="research-carousel__dot" type="button" aria-label="Show paper 4: StackEvolve"></button>
+              <button class="research-carousel__dot" type="button" aria-label="Show paper 5: From Failures to Evolution"></button>
+            </div>
+            <button class="research-carousel__btn" type="button" data-carousel="next" aria-label="Next paper" aria-controls="rsi-slides"><svg class="" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+            <button class="research-carousel__btn" type="button" data-carousel="toggle" aria-label="Pause rotation"><svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></button>
           </div>
         </section>
 
@@ -434,6 +522,6 @@
     </footer>
   </div>
 
-  <script src="/assets/script.js?v=20261118"></script>
+  <script src="/assets/script.js?v=20261229"></script>
 </body>
 </html>
